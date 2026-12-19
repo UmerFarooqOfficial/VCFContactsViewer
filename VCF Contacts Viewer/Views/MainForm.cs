@@ -2,13 +2,20 @@ namespace VCF_Contacts_Viewer
 {
     public partial class MainForm : Form
     {
-        private string _selectedFilePath = string.Empty;
         private List<ContactViewModel> _contacts = [];
 
         public MainForm()
         {
             InitializeComponent();
-            txtOutput.ReadOnly = true;
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            picStart.Image = new Icon(Icon, 64, 64).ToBitmap();
+            lstContacts.ItemHeight = lstContacts.Font.Height + 10;
+
+            toolStripStatusLblVersion.Text = $"Version {Application.ProductVersion}";
+            toolStripStatusLblCopyright.Text = $"© 2025 - {DateTime.Now.Year} {Application.CompanyName}";
         }
 
         private void BtnOpen_Click(object sender, EventArgs e)
@@ -18,52 +25,108 @@ namespace VCF_Contacts_Viewer
             ofd.Title = "Select a VCF File";
 
             if (ofd.ShowDialog() == DialogResult.OK)
-            {
-                _selectedFilePath = ofd.FileName;
-
-                FileInfo info = new(_selectedFilePath);
-
-                lblInfo.Text =
-                    $"File: {info.Name}\n" +
-                    $"Size: {info.Length / 1024.0:F2} KB";
-
-                txtOutput.Clear();
-
-                toolStripLblStatus.Text = "File opened";
-            }
+                LoadFile(ofd.FileName);
         }
 
-        private void BtnView_Click(object sender, EventArgs e)
+        /// <summary>
+        /// Reads a VCF file and shows its contacts. If the file cannot be read, the screen stays as it was.
+        /// </summary>
+        private void LoadFile(string filePath)
         {
-            if (string.IsNullOrWhiteSpace(_selectedFilePath))
+            List<ContactViewModel> contacts;
+            long fileSize;
+
+            try
             {
-                MessageBox.Show("Please select a VCF file first.",
-                    "No File Selected",
+                contacts = [.. VcfParserHelper.Parse(filePath)
+                    .OrderBy(c => c.FullName.Length == 0)
+                    .ThenBy(c => VcfParserHelper.GetFirstName(c.FullName))];
+                fileSize = new FileInfo(filePath).Length;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show($"This file could not be opened.\n\n{ex.Message}",
+                    "Cannot Open File",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                    MessageBoxIcon.Error);
                 return;
             }
 
-            _contacts = [.. VcfParserHelper.Parse(_selectedFilePath).OrderBy(c => VcfParserHelper.GetFirstName(c.FullName))];
+            _contacts = contacts;
 
+            string count = _contacts.Count == 1 ? "1 contact" : $"{_contacts.Count:N0} contacts";
+            lblFileName.Text = Path.GetFileName(filePath);
+            lblFileInfo.Text = $"{count}  |  {fileSize / 1024.0:N2} KB";
+            btnOpen.Text = "Open Another File";
+            toolStripLblStatus.Text = "File opened";
+
+            pnlStart.Visible = false;
+            pnlContacts.Visible = _contacts.Count > 0;
+            pnlOutput.Visible = true;
+
+            FillContactList();
+        }
+
+        private void FillContactList()
+        {
+            lstContacts.BeginUpdate();
+            lstContacts.Items.Clear();
+
+            if (_contacts.Count > 0)
+            {
+                lstContacts.Items.Add("All contacts");
+                lstContacts.Items.AddRange(_contacts.Select(c => c.DisplayName).ToArray<object>());
+            }
+
+            lstContacts.EndUpdate();
+
+            // Selecting the first item also shows all contacts.
+            if (_contacts.Count > 0)
+                lstContacts.SelectedIndex = 0;
+            else
+                txtOutput.Text = "No contacts were found in this file.";
+        }
+
+        private void LstContacts_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int index = lstContacts.SelectedIndex;
+
+            if (index == 0)
+                ShowAllContacts();
+            else if (index > 0)
+                ShowOneContact(_contacts[index - 1]);
+        }
+
+        private void ShowAllContacts()
+        {
             StringBuilder sb = new();
 
             foreach (var c in _contacts)
             {
-                sb.AppendLine("Contact:");
-                AppendField(sb, "Name", [c.FullName], showWhenEmpty: true);
-                AppendField(sb, "Phone", c.Phones, showWhenEmpty: true);
-                AppendField(sb, "Email", c.Emails, showWhenEmpty: true);
-                AppendField(sb, "Company", [c.Company], showWhenEmpty: true);
-                AppendField(sb, "Birthday", [c.Birthday]);
-                AppendField(sb, "Website", c.Websites);
-                AppendField(sb, "Notes", c.Notes);
+                AppendContact(sb, c);
                 sb.AppendLine(new string('-', 40));
             }
 
             txtOutput.Text = sb.ToString();
+        }
 
-            toolStripLblStatus.Text = $"File scanned successfully {_contacts.Count} contact(s) found";
+        private void ShowOneContact(ContactViewModel contact)
+        {
+            StringBuilder sb = new();
+            AppendContact(sb, contact);
+            txtOutput.Text = sb.ToString();
+        }
+
+        private static void AppendContact(StringBuilder sb, ContactViewModel c)
+        {
+            sb.AppendLine("Contact:");
+            AppendField(sb, "Name", [c.FullName], showWhenEmpty: true);
+            AppendField(sb, "Phone", c.Phones, showWhenEmpty: true);
+            AppendField(sb, "Email", c.Emails, showWhenEmpty: true);
+            AppendField(sb, "Company", [c.Company], showWhenEmpty: true);
+            AppendField(sb, "Birthday", [c.Birthday]);
+            AppendField(sb, "Website", c.Websites);
+            AppendField(sb, "Notes", c.Notes);
         }
 
         /// <summary>
@@ -82,21 +145,31 @@ namespace VCF_Contacts_Viewer
             sb.AppendLine($"  {label,-8}: {text}");
         }
 
-        private void BtnExit_Click(object sender, EventArgs e)
+        /// <summary>
+        /// Draws one row of the list. Long names end with dots so they stay on one line.
+        /// </summary>
+        private void LstContacts_DrawItem(object sender, DrawItemEventArgs e)
         {
-            if (MessageBox.Show("Are you sure you want to exit?", "Exit", MessageBoxButtons.YesNo) == DialogResult.Yes)
-            {
-                Application.Exit();
-            }
-            return;
-        }
+            if (e.Index < 0)
+                return;
 
-        private void MainForm_Load(object sender, EventArgs e)
-        {
-            toolStripStatusLblVersion.Text = $"V {Application.ProductVersion}";
+            bool isSelected = (e.State & DrawItemState.Selected) != 0;
+            Color backColor = isSelected ? Color.FromArgb(15, 98, 181) : lstContacts.BackColor;
+            Color textColor = isSelected ? Color.White : lstContacts.ForeColor;
 
-            int year = DateTime.Now.Year;
-            toolStripStatusLblCopyright.Text = $"Umer Farooq @ 2025 - {year}";
+            using SolidBrush brush = new(backColor);
+            using Font font = new(lstContacts.Font, e.Index == 0 ? FontStyle.Bold : FontStyle.Regular);
+
+            e.Graphics.FillRectangle(brush, e.Bounds);
+
+            TextRenderer.DrawText(
+                e.Graphics,
+                lstContacts.Items[e.Index].ToString(),
+                font,
+                Rectangle.Inflate(e.Bounds, -12, 0),
+                textColor,
+                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine
+                    | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
     }
 }

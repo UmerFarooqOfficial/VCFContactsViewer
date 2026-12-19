@@ -9,5 +9,12 @@
         public string Birthday { get; set; } = string.Empty;
         public List<string> Websites { get; } = [];
         public List<string> Notes { get; } = [];
+        
+        /// <summary>
+        /// The text shown in the contact list. It is never empty.
+        /// </summary>
+        public string DisplayName => FullName.Length > 0
+            ? FullName
+            : Phones.Concat(Emails).FirstOrDefault() ?? "(No name)";
     }
 }
