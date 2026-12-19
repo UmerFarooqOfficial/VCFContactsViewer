@@ -2,38 +2,24 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <RootNamespace>VCF_Contacts_Viewer</RootNamespace>
     <Nullable>disable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-	  <AssemblyTitle>VCF Contacts Viewer</AssemblyTitle>
-	  <Description>A simple VCF (vCard) reader application built with C# and .NET 8 WinForms.</Description>
-	  <Company>Umer Farooq</Company>
-	  <Product>VCF Contacts Viewer</Product>
-	  <Authors>Umer Farooq</Authors>
-	  <Version>1.0.1</Version>
-	  <FileVersion>1.0.1.0</FileVersion>
-	  <InformationalVersion>1.0.1</InformationalVersion>
-	  <ApplicationIcon>favicon.ico</ApplicationIcon>
-	  
+    <ApplicationIcon>favicon.ico</ApplicationIcon>
   </PropertyGroup>
 
-	<PropertyGroup>
-		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-	</PropertyGroup>
-
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
+  <PropertyGroup>
+    <AssemblyTitle>VCF Contacts Viewer</AssemblyTitle>
+    <Product>VCF Contacts Viewer</Product>
+    <Description>A lightweight, read-only vCard (.vcf) viewer for Windows.</Description>
+    <Company>Umer Farooq</Company>
+    <Authors>Umer Farooq</Authors>
+    <Version>1.0.1</Version>
+    <FileVersion>1.0.1.0</FileVersion>
+    <InformationalVersion>1.0.1</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <Content Include="favicon.ico" />
-  </ItemGroup>
 
 </Project>
