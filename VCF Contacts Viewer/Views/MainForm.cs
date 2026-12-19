@@ -51,16 +51,35 @@ namespace VCF_Contacts_Viewer
             foreach (var c in _contacts)
             {
                 sb.AppendLine("Contact:");
-                sb.AppendLine($"  Name   : {c.FullName}");
-                sb.AppendLine($"  Phone  : {c.Phone}");
-                sb.AppendLine($"  Email  : {c.Email}");
-                sb.AppendLine($"  Company: {c.Company}");
+                AppendField(sb, "Name", [c.FullName], showWhenEmpty: true);
+                AppendField(sb, "Phone", c.Phones, showWhenEmpty: true);
+                AppendField(sb, "Email", c.Emails, showWhenEmpty: true);
+                AppendField(sb, "Company", [c.Company], showWhenEmpty: true);
+                AppendField(sb, "Birthday", [c.Birthday]);
+                AppendField(sb, "Website", c.Websites);
+                AppendField(sb, "Notes", c.Notes);
                 sb.AppendLine(new string('-', 40));
             }
 
             txtOutput.Text = sb.ToString();
 
             toolStripLblStatus.Text = $"File scanned successfully {_contacts.Count} contact(s) found";
+        }
+
+        /// <summary>
+        /// Adds one field to the output. Extra values and lines are aligned under the first one.
+        /// </summary>
+        private static void AppendField(StringBuilder sb, string label, IEnumerable<string> values, bool showWhenEmpty = false)
+        {
+            string text = string.Join("\n", values);
+
+            if (text.Length == 0 && !showWhenEmpty)
+                return;
+
+            string indent = new(' ', 12);
+            text = text.ReplaceLineEndings(Environment.NewLine + indent);
+
+            sb.AppendLine($"  {label,-8}: {text}");
         }
 
         private void BtnExit_Click(object sender, EventArgs e)
@@ -75,9 +94,9 @@ namespace VCF_Contacts_Viewer
         private void MainForm_Load(object sender, EventArgs e)
         {
             toolStripStatusLblVersion.Text = $"V {Application.ProductVersion}";
-            
+
             int year = DateTime.Now.Year;
-            toolStripStatusLblCopyright.Text = $"Umer Farooq © 2025 - {year}";
+            toolStripStatusLblCopyright.Text = $"Umer Farooq @ 2025 - {year}";
         }
     }
 }

@@ -3,8 +3,11 @@
     public class ContactViewModel
     {
         public string FullName { get; set; } = string.Empty;
-        public string Phone { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
+        public List<string> Phones { get; } = [];
+        public List<string> Emails { get; } = [];
         public string Company { get; set; } = string.Empty;
+        public string Birthday { get; set; } = string.Empty;
+        public List<string> Websites { get; } = [];
+        public List<string> Notes { get; } = [];
     }
 }

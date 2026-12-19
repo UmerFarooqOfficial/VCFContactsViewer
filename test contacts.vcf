@@ -1,47 +1,196 @@
 BEGIN:VCARD
 VERSION:3.0
-FN:John Doe
-TEL;TYPE=CELL:+1 234 567 8901
-EMAIL:john.doe@example.com
-ORG:Apple Inc.;
+N:Khan;Sara;;;
+FN:Sara Khan
+ORG:Example Studio
+TITLE:Product Designer
+TEL;TYPE=CELL:+1 202-555-0101
+EMAIL;TYPE=INTERNET:sara.khan@example.com
+ADR;TYPE=WORK:;;100 Example Street;Springfield;;00000;
+BDAY:1990-05-15
+URL:https://example.com/sara
+NOTE:Met at the conference.\nPrefers email\, not calls.
 END:VCARD
 
 BEGIN:VCARD
 VERSION:3.0
-FN:Sarah Khan
-TEL;TYPE=WORK:+92 300 1234567
-EMAIL:sarah.khan@softnexus.com
-ORG:SoftNexus Pvt Ltd;
+N:Carter;James;;;
+FN:James Carter
+TEL;TYPE=CELL:+1 202-555-0102
 END:VCARD
 
 BEGIN:VCARD
 VERSION:3.0
-FN:Ali Raza
-TEL;TYPE=CELL:555-1234
-EMAIL:ali.raza@example.com
-ORG:Creative Solutions;
-END:VCARD
-
-BEGIN:VCARD
-VERSION:3.0
+N:Watson;Emily;;;
 FN:Emily Watson
-TEL;TYPE=HOME:+44 20 7946 0011
-EMAIL:emily.watson@londontech.co.uk
-ORG:London Tech;
+EMAIL:emily.watson@example.org
 END:VCARD
 
 BEGIN:VCARD
 VERSION:3.0
-FN:Michael Chen
-TEL;TYPE=CELL:+86 138 0000 1111
-EMAIL:michael.chen@dragonsoft.cn
-ORG:DragonSoft Ltd;
+N:Raza;Ali;;;
+FN:Ali Raza
+ORG:Example Solutions;Engineering;Mobile Team
+TEL;TYPE=CELL:+1 202-555-0103
+TEL;TYPE=WORK,VOICE:+1 202-555-0104
+TEL;TYPE=HOME:+1 202-555-0105
+EMAIL;TYPE=WORK:ali.raza@example.com
+EMAIL;TYPE=HOME:ali@example.net
 END:VCARD
 
 BEGIN:VCARD
 VERSION:3.0
-FN:Ahmed Sheikh
-TEL;TYPE=WORK:+971 50 3344556
-EMAIL:ahmed.sheikh@skyline.ae
-ORG:Skyline Technologies;
+N:Garcia;Maria;;;
+FN:Maria Garcia
+TEL;TYPE=CELL:+1 202-555-0106
+URL;TYPE=WORK:https://example.com/maria
+URL;TYPE=HOME:https://example.org:8080/blog?id=7&lang=es#about
+BDAY:19851102
+END:VCARD
+
+BEGIN:VCARD
+VERSION:4.0
+N:Malik;Omar;;;
+FN:Omar Malik
+TEL;VALUE=uri;TYPE="voice,cell";PREF=1:tel:+1-202-555-0107
+BDAY:--0822
+NOTE:Birthday has a day and month but no year.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:Brown;Oliver;;;
+FN:Oliver Brown
+TEL;TYPE=CELL:+44 7700 900108
+BDAY;VALUE=date-time:1978-12-03T00:00:00Z
+NOTE:Birthday was saved with a time.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:4.0
+N:Wilson;Grace;;;
+FN:Grace Wilson
+TEL:+44 20 7946 0109
+BDAY;VALUE=text:circa 1960
+NOTE:Birthday is plain text and not an exact date.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:Johnson;Noah;;;
+FN:Noah Johnson
+item1.TEL;type=pref:+1 202-555-0110
+item1.X-ABLabel:Main
+item2.EMAIL;type=INTERNET:noah.johnson@example.com
+item3.URL;type=pref:https://example.com/noah
+item3.X-ABLabel:_$!<HomePage>!$_
+BDAY;X-APPLE-OMIT-YEAR=1604:1604-02-29
+NOTE:Apple style contact. The year 1604 means that the year is unknown.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:Ahmed;Fatima;;;
+FN:Fatima Ahmed
+TEL;TYPE=CELL:+1 202-555-0111
+NOTE:Long note that is folded over several lines in the file. It should app
+ ear as normal text with no broken words.\n\nSecond paragraph after an empt
+ y line.\nSpecial characters: comma \, semicolon \; backslash \\ and colon 
+ :\nFolder path: C:\\new\\temp\nThis line has TEL:123 and URL:test inside t
+ he note. They are not real fields.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:2.1
+N;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:M=C3=BCller;J=C3=BCrgen;;;
+FN;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:J=C3=BCrgen M=C3=BCller
+TEL;CELL;PREF:+1 202-555-0112
+EMAIL;INTERNET:juergen.mueller@example.com
+BDAY:1972-07-09
+NOTE;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:Older Android style contact.=
+=0D=0ACaf=C3=A9 meeting every Friday.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:خان;احمد;;;
+FN:احمد خان
+TEL;TYPE=CELL:+1 202-555-0113
+NOTE:یہ ایک فرضی رابطہ ہے۔
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:李;明;;;
+FN:李明
+TEL;TYPE=CELL:+1 202-555-0114
+EMAIL:li.ming@example.com
+NOTE:Emoji test 🎉📞
+END:VCARD
+
+BEGIN:VCARD
+VERSION:2.1
+N:Silva;Ana;;;
+TEL;CELL:+1 202-555-0115
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:;;;;
+FN:Example Coffee Shop
+ORG:Example Coffee Shop
+X-ABShowAs:COMPANY
+TEL;TYPE=WORK:+1 202-555-0116
+URL:www.example.com
+NOTE:Business contact with no person name.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:Lee;Daniel;;;
+FN:Daniel Lee
+TEL;TYPE=CELL:+1 202-555-0117
+PHOTO;ENCODING=b;TYPE=PNG:iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH
+ 0lEQVR4nGOQm/CfKohh1KBRg0YNGjVo1KBRgwbeIADFA8VuO7qQPAAAAABJRU5ErkJggg==
+NOTE:Has an embedded photo. The photo data should not appear as text.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+n:Novak;Petra;;;
+fn:Petra Novak
+tel;type=cell:+1 202-555-0118
+email:petra.novak@example.com
+bday:1995-01-31
+url:https://example.com/petra
+note:Field names are in lowercase.
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:Haddad;Youssef;;;
+FN:Youssef Haddad
+ORG:
+TEL;TYPE=CELL:+1 202-555-0119
+EMAIL:
+BDAY:
+URL:
+NOTE:
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:Montgomery-Fitzgerald;Alexandria;Josephine Catherine;Dr.;PhD
+FN:Dr. Alexandria Josephine Catherine Montgomery-Fitzgerald\, PhD
+ORG:International Example Organization for Very Long Company Names
+TEL;TYPE=CELL:+1 202-555-0120
+EMAIL:alexandria.montgomery-fitzgerald@example.org
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:Khan;Sara;;;
+FN:Sara Khan
+TEL;TYPE=CELL:+1 202-555-0121
+NOTE:Same name as the first contact but a different person.
 END:VCARD

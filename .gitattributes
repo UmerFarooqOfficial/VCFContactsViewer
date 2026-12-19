@@ -11,3 +11,6 @@
 *.ico binary
 *.png binary
 *.jpg binary
+
+# vCard files use Windows line endings
+*.vcf text eol=crlf
