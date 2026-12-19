@@ -20,6 +20,7 @@ Use it to see what is inside a contacts backup without importing it into your ph
 
 - Shows names, phone numbers, emails, companies, birthdays, websites and notes
 - Shows every phone number, email and website saved for a contact
+- Lists contacts by name, so you can view one contact or all of them
 - Reads vCard versions 2.1, 3.0 and 4.0
 - Handles contacts exported from Apple and older Android devices
 - Displays names and notes in any language, including Urdu and Chinese
@@ -54,8 +55,9 @@ You can also open `VCF Contacts Viewer.sln` in Visual Studio 2026 and press `F5`
 
 ## How to use
 
-1. Click **Open File** and choose a `.vcf` file.
-2. Click **View VCF** to see the contacts.
+1. Click **Open File** and choose a `.vcf` file. Your contacts appear right away.
+2. Click a name on the left to see only that contact, or **All contacts** to see everyone.
+3. Click **Open Another File** to view a different file.
 
 No `.vcf` file? Try the included [`test contacts.vcf`](test%20contacts.vcf). It has 20 invented contacts that cover simple and unusual cases, such as long notes, birthdays without a year and names in different languages.
 
