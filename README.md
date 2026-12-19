@@ -1,87 +1,92 @@
-﻿# VCF Contacts Viewer (.NET 8 WinForms)
+﻿# VCF Contacts Viewer
 
-A simple **VCF (vCard) reader application** built with **C# and .NET 8 WinForms**. This tool allows users to open `.vcf` files, view file details, and display all contacts in a clean, read-only format.
+[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/download/dotnet/10.0)
+![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D4)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
----
+A lightweight, read-only viewer for `.vcf` (vCard) contact files on Windows.
 
-## Overview
+Use it to see what is inside a contacts backup without importing it into your phone, email or any other account.
 
-This project is a simple **VCF (vCard) reader application** built with **C# and .NET 8 WinForms**. It allows users to easily open `.vcf` files, view file details such as name, and size, and display all contacts in a clean, read-only format. 
+![VCF Contacts Viewer showing a list of contacts](docs/images/screenshot.png)
 
-The application is designed with a **modular architecture**, using a **ViewModel** for contacts and a **helper class** for parsing, making it easy to extend with additional fields or features in the future. 
+## Why use it
 
-It supports multiple contacts, displays company information, and sorts contacts alphabetically by first name for better readability.
-
----
+- **Private:** it works offline. Your contacts never leave your computer.
+- **Safe:** it only reads the file and never changes it.
+- **Simple:** open a file and read your contacts as plain text.
 
 ## Features
 
-- Open and read `.vcf` files easily  
-- Display file details (name, size)  
-- View all contacts in a **read-only format**  
-- Supports multiple contacts  
-- Displays contact **company information**  
-- Sorts contacts **alphabetically by first name**  
-- Modular architecture with **ViewModel** and **Helper classes** for easy extension  
+- Shows names, phone numbers, emails, companies, birthdays, websites and notes
+- Shows every phone number, email and website saved for a contact
+- Reads vCard versions 2.1, 3.0 and 4.0
+- Handles contacts exported from Apple and older Android devices
+- Displays names and notes in any language, including Urdu and Chinese
+- Sorts contacts by first name
+- Shows the file name, file size and number of contacts
 
----
+## Example output
 
-## Project Structure
+```text
+Contact:
+  Name    : Sara Khan
+  Phone   : +1 202-555-0101
+  Email   : sara.khan@example.com
+  Company : Example Studio
+  Birthday: 15 May 1990
+  Website : https://example.com/sara
+  Notes   : Met at the conference.
+            Prefers email, not calls.
+```
 
+## Getting started
 
-
-VCF Contacts Viewer <br/>
-│<br/>
-├── GlobalUsings.cs<br/>
-├── Program.cs<br/>
-│<br/>
-├── Helpers<br/>
-│   └── VcfParserHelper.cs<br/>
-│<br/>
-├── Models<br/>
-│   └── ViewModels<br/>
-│       └── ContactViewModel.cs<br/>
-│<br/>
-└── Views<br/>
-    └── MainForm.cs<br/>
-
-
-
----
-
-## Usage
-
-1. Clone the repository:
+You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```bash
 git clone https://github.com/UmerFarooqOfficial/VCFContactsViewer.git
-````
+cd VCFContactsViewer
+dotnet run --project "VCF Contacts Viewer"
+```
 
-2. Open the solution in Visual Studio 2022 or later.
+You can also open `VCF Contacts Viewer.sln` in Visual Studio 2026 and press `F5`.
 
-3. Build and run the project.
+## How to use
 
-4. Click Open VCF File to select a .vcf file.
+1. Click **Open File** and choose a `.vcf` file.
+2. Click **View VCF** to see the contacts.
 
-5. View file details and click View Contacts to display contacts.
-<br/>
+No `.vcf` file? Try the included [`test contacts.vcf`](test%20contacts.vcf). It has 20 invented contacts that cover simple and unusual cases, such as long notes, birthdays without a year and names in different languages.
 
-## Test VCF File
+## Limitations
 
-A sample VCF file named [`test contacts.vcf`](test%20contacts.vcf) is included in this repository for testing and demonstration purposes.  
+- Contacts cannot be edited or exported.
+- Photos, postal addresses and job titles are not shown.
 
-You can use this file to quickly test the application without needing to provide your own VCF files.  
-It contains multiple dummy contacts with names, phone numbers, emails, and company information.
+## Project structure
 
+```text
+VCF Contacts Viewer/
+├── Helpers/
+│   └── VcfParserHelper.cs       Reads and decodes the .vcf file
+├── Models/
+│   └── ViewModels/
+│       └── ContactViewModel.cs  Holds the details of one contact
+├── Views/
+│   └── MainForm.cs              Main window
+├── GlobalUsings.cs
+└── Program.cs                   Starts the app
+```
+
+The parser is written from scratch in C#. The app uses no external NuGet packages.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).  <br/>
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+Released under the [MIT License](LICENSE).
 
----
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## Developed By
+## Author
 
-**Umer Farooq** — [Portfolio](https://umerfarooqofficial.com)
-
+**Umer Farooq** | [Portfolio](https://umerfarooqofficial.com/)
