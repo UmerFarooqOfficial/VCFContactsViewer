@@ -42,6 +42,8 @@
             txtOutput = new TextBox();
             pnlContacts = new Panel();
             lstContacts = new ListBox();
+            pnlSearch = new Panel();
+            txtSearch = new TextBox();
             ssMain = new StatusStrip();
             toolStripLblStatus = new ToolStripStatusLabel();
             toolStripStatusLblVersion = new ToolStripStatusLabel();
@@ -211,6 +213,7 @@
             // 
             pnlContacts.BackColor = Color.FromArgb(214, 214, 214);
             pnlContacts.Controls.Add(lstContacts);
+            pnlContacts.Controls.Add(pnlSearch);            
             pnlContacts.Dock = DockStyle.Left;
             pnlContacts.Location = new Point(0, 96);
             pnlContacts.Name = "pnlContacts";
@@ -231,9 +234,33 @@
             lstContacts.Location = new Point(0, 0);
             lstContacts.Name = "lstContacts";
             lstContacts.Size = new Size(309, 608);
-            lstContacts.TabIndex = 0;
+            lstContacts.TabIndex = 1;
             lstContacts.DrawItem += LstContacts_DrawItem;
             lstContacts.SelectedIndexChanged += LstContacts_SelectedIndexChanged;
+                        // 
+            // pnlSearch
+            // 
+            pnlSearch.BackColor = Color.FromArgb(247, 247, 247);
+            pnlSearch.Controls.Add(txtSearch);
+            pnlSearch.Dock = DockStyle.Top;
+            pnlSearch.Location = new Point(0, 0);
+            pnlSearch.Name = "pnlSearch";
+            pnlSearch.Padding = new Padding(10, 12, 10, 10);
+            pnlSearch.Size = new Size(309, 56);
+            pnlSearch.TabIndex = 0;
+            // 
+            // txtSearch
+            // 
+            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.Dock = DockStyle.Fill;
+            txtSearch.Font = new Font("Segoe UI", 10.5F);
+            txtSearch.Location = new Point(10, 12);
+            txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Search by name  (Ctrl+F)";
+            txtSearch.Size = new Size(289, 31);
+            txtSearch.TabIndex = 0;
+            txtSearch.TextChanged += TxtSearch_TextChanged;
+            txtSearch.KeyDown += TxtSearch_KeyDown;
             // 
             // ssMain
             // 
@@ -320,6 +347,8 @@
         private TextBox txtOutput;
         private Panel pnlContacts;
         private ListBox lstContacts;
+        private Panel pnlSearch;
+        private TextBox txtSearch;
         private StatusStrip ssMain;
         private ToolStripStatusLabel toolStripLblStatus;
         private ToolStripStatusLabel toolStripStatusLblVersion;

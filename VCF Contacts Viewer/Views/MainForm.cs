@@ -3,6 +3,7 @@ namespace VCF_Contacts_Viewer
     public partial class MainForm : Form
     {
         private List<ContactViewModel> _contacts = [];
+        private List<ContactViewModel> _visibleContacts = [];
 
         private int _lastIndex = -1;
 
@@ -70,13 +71,27 @@ namespace VCF_Contacts_Viewer
             lblFileName.Text = Path.GetFileName(filePath);
             lblFileInfo.Text = $"{count}  |  {fileSize / 1024.0:N2} KB";
             btnOpen.Text = "Open Another File";
-            toolStripLblStatus.Text = "File opened";
 
             pnlStart.Visible = false;
             pnlContacts.Visible = _contacts.Count > 0;
             pnlOutput.Visible = true;
 
+            // Clearing the box runs the search by itself. If it is already empty, run it here.
+            if (txtSearch.TextLength > 0)
+                txtSearch.Clear();
+            else
+                ApplySearch();
+        }
+
+        private void ApplySearch()
+        {
+            _visibleContacts = ContactSearchHelper.Filter(_contacts, txtSearch.Text);
+
             FillContactList();
+
+            toolStripLblStatus.Text = _visibleContacts.Count == _contacts.Count
+                ? "File opened"
+                : $"Showing {_visibleContacts.Count:N0} of {_contacts.Count:N0} contacts";
         }
 
         private void FillContactList()
@@ -84,12 +99,13 @@ namespace VCF_Contacts_Viewer
             lstContacts.BeginUpdate();
             lstContacts.Items.Clear();
 
-            if (_contacts.Count > 0)
+            if (_visibleContacts.Count > 0)
             {
-                lstContacts.Items.Add(new ListRow("All contacts", null, false));
+                bool isFiltered = _visibleContacts.Count < _contacts.Count;
+                lstContacts.Items.Add(new ListRow(isFiltered ? "All matches" : "All contacts", null, false));
 
                 string group = null;
-                foreach (var c in _contacts)
+                foreach (var c in _visibleContacts)
                 {
                     if (c.GroupKey != group)
                     {
@@ -104,11 +120,13 @@ namespace VCF_Contacts_Viewer
             lstContacts.EndUpdate();
             _lastIndex = -1;
 
-            // Selecting the first item also shows all contacts.
-            if (_contacts.Count > 0)
+            // Selecting the first item also shows the contacts.
+            if (_visibleContacts.Count > 0)
                 lstContacts.SelectedIndex = 0;
-            else
+            else if (_contacts.Count == 0)
                 txtOutput.Text = "No contacts were found in this file.";
+            else
+                txtOutput.Text = $"No contacts match \"{txtSearch.Text.Trim()}\".";
         }
 
         private void LstContacts_SelectedIndexChanged(object sender, EventArgs e)
@@ -139,7 +157,7 @@ namespace VCF_Contacts_Viewer
         {
             StringBuilder sb = new();
 
-            foreach (var c in _contacts)
+            foreach (var c in _visibleContacts)
             {
                 AppendContact(sb, c);
                 sb.AppendLine(new string('-', 40));
@@ -273,6 +291,40 @@ namespace VCF_Contacts_Viewer
         private void PnlStart_Resize(object sender, EventArgs e)
         {
             pnlStart.Invalidate();
+        }
+
+                private void TxtSearch_TextChanged(object sender, EventArgs e)
+        {
+            ApplySearch();
+        }
+
+        private void TxtSearch_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape && txtSearch.TextLength > 0)
+            {
+                txtSearch.Clear();
+                e.SuppressKeyPress = true;
+            }
+            else if ((e.KeyCode == Keys.Down || e.KeyCode == Keys.Enter) && lstContacts.Items.Count > 0)
+            {
+                lstContacts.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        /// <summary>
+        /// Ctrl+F moves to the search box from anywhere in the window.
+        /// </summary>
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.F) && pnlContacts.Visible)
+            {
+                txtSearch.Focus();
+                txtSearch.SelectAll();
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
         }
     }
 }
