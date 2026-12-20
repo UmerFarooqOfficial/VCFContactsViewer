@@ -1,4 +1,6 @@
-﻿namespace VCF_Contacts_Viewer.Helpers
+﻿using System.Text.RegularExpressions;
+
+namespace VCF_Contacts_Viewer.Helpers
 {
     /// <summary>
     /// Parses VCF (vCard) files, versions 2.1, 3.0 and 4.0, into contact models.
