@@ -18,7 +18,7 @@ Use it to see what is inside a contacts backup without importing it into your ph
 
 ## Features
 
-- Shows names, phone numbers, emails, companies, birthdays, websites and notes
+- Shows names, nicknames, phone numbers, emails, companies, job titles, addresses, birthdays, anniversaries, websites, social profiles, groups and notes
 - Shows every phone number, email and website saved for a contact
 - Lists contacts by name, so you can view one contact or all of them
 - Reads vCard versions 2.1, 3.0 and 4.0
@@ -74,7 +74,7 @@ No `.vcf` file? Try the included [`test contacts.vcf`](test%20contacts.vcf). It 
 ## Limitations
 
 - Contacts cannot be edited or exported.
-- Photos, postal addresses and job titles are not shown.
+- Photos are not shown.
 
 ## Project structure
 

@@ -56,6 +56,15 @@ FN:Omar Malik
 TEL;VALUE=uri;TYPE="voice,cell";PREF=1:tel:+1-202-555-0107
 BDAY:--0822
 NOTE:Birthday has a day and month but no year.
+NICKNAME:Omi
+ROLE:Team lead
+ANNIVERSARY:20150612
+ADR;TYPE=home:;Apt 4B;200 Example Road;Springfield;EX;00000;Example Land
+ADR;TYPE=work:PO Box 123;;;Springfield;;00001;
+IMPP:xmpp:omar.malik@example.com
+X-SOCIALPROFILE;TYPE=linkedin:https://example.com/in/omar-malik
+RELATED;TYPE=spouse;VALUE=text:Sara Malik
+CATEGORIES:Family,Friends
 END:VCARD
 
 BEGIN:VCARD
@@ -87,6 +96,8 @@ item3.URL;type=pref:https://example.com/noah
 item3.X-ABLabel:_$!<HomePage>!$_
 BDAY;X-APPLE-OMIT-YEAR=1604:1604-02-29
 NOTE:Apple style contact. The year 1604 means that the year is unknown.
+item4.X-ABRELATEDNAMES:Emma Johnson
+item4.X-ABLabel:_$!<Sister>!$_
 END:VCARD
 
 BEGIN:VCARD

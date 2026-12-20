@@ -121,13 +121,29 @@ namespace VCF_Contacts_Viewer
         {
             sb.AppendLine("Contact:");
             AppendField(sb, "Name", [c.FullName], showWhenEmpty: true);
+            AppendField(sb, "Nickname", [c.Nickname]);
             AppendField(sb, "Phone", c.Phones, showWhenEmpty: true);
             AppendField(sb, "Email", c.Emails, showWhenEmpty: true);
             AppendField(sb, "Company", [c.Company], showWhenEmpty: true);
+            AppendField(sb, "Department", [c.Department]);
+            AppendField(sb, "Job title", [c.JobTitle]);
+            AppendField(sb, "Role", [c.Role]);
+            AppendField(sb, "Address", [string.Join("\n\n", c.Addresses)]);
             AppendField(sb, "Birthday", [c.Birthday]);
+            AppendField(sb, "Anniversary", [c.Anniversary]);
             AppendField(sb, "Website", c.Websites);
+            AppendField(sb, "Messaging", c.Messaging);
+            AppendField(sb, "Social", c.SocialProfiles);
+            AppendField(sb, "Related", c.RelatedPeople);
+            AppendField(sb, "Groups", [string.Join(", ", c.Groups)]);
             AppendField(sb, "Notes", c.Notes);
         }
+
+        /// <summary>
+        /// Adds one field to the output. Extra values and lines are aligned under the first one.
+        /// </summary>
+        // "Anniversary" is the longest label.
+        private const int LabelWidth = 11;
 
         /// <summary>
         /// Adds one field to the output. Extra values and lines are aligned under the first one.
@@ -139,10 +155,10 @@ namespace VCF_Contacts_Viewer
             if (text.Length == 0 && !showWhenEmpty)
                 return;
 
-            string indent = new(' ', 12);
+            string indent = new(' ', LabelWidth + 4);
             text = text.ReplaceLineEndings(Environment.NewLine + indent);
 
-            sb.AppendLine($"  {label,-8}: {text}");
+            sb.AppendLine($"  {label.PadRight(LabelWidth)}: {text}");
         }
 
         /// <summary>

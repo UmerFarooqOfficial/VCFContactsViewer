@@ -67,16 +67,50 @@
                         AddIfPresent(contact.Emails, RemovePrefix(Unescape(value, isVersion21), "mailto:"));
                         break;
                     case "ORG":
-                        contact.Company = string.Join(", ", SplitParts(value, isVersion21).Where(p => p.Length > 0));
+                        List<string> org = SplitParts(value, isVersion21);
+                        contact.Company = org[0];
+                        contact.Department = string.Join(", ", org.Skip(1).Where(p => p.Length > 0));
                         break;
                     case "BDAY":
-                        contact.Birthday = FormatBirthday(Unescape(value, isVersion21));
+                        contact.Birthday = FormatDate(Unescape(value, isVersion21));
                         break;
                     case "URL":
                         AddIfPresent(contact.Websites, Unescape(value, isVersion21));
                         break;
                     case "NOTE":
                         AddIfPresent(contact.Notes, Unescape(value, isVersion21));
+                        break;
+                    case "NICKNAME":
+                        contact.Nickname = string.Join(", ", SplitParts(value, isVersion21, ',').Where(p => p.Length > 0));
+                        break;
+                    case "TITLE":
+                        contact.JobTitle = Unescape(value, isVersion21);
+                        break;
+                    case "ROLE":
+                        contact.Role = Unescape(value, isVersion21);
+                        break;
+                    case "ADR":
+                        AddIfPresent(contact.Addresses, FormatAddress(SplitParts(value, isVersion21)));
+                        break;
+                    case "ANNIVERSARY":
+                    case "X-ANNIVERSARY":
+                        contact.Anniversary = FormatDate(Unescape(value, isVersion21));
+                        break;
+                    case "IMPP":
+                        AddIfPresent(contact.Messaging, Unescape(value, isVersion21));
+                        break;
+                    case "X-SOCIALPROFILE":
+                        AddIfPresent(contact.SocialProfiles, Unescape(value, isVersion21));
+                        break;
+                    case "RELATED":
+                    case "X-ABRELATEDNAMES":
+                        string related = Unescape(value, isVersion21);
+                        // Version 4.0 may link to another contact by ID, which means nothing to a person.
+                        if (!related.StartsWith("urn:", StringComparison.OrdinalIgnoreCase))
+                            AddIfPresent(contact.RelatedPeople, related);
+                        break;
+                    case "CATEGORIES":
+                        contact.Groups.AddRange(SplitParts(value, isVersion21, ',').Where(p => p.Length > 0));
                         break;
                     case "END":
                         if (contact.FullName.Length == 0)
@@ -235,7 +269,7 @@
         /// <summary>
         /// Splits a value on ";" but keeps an escaped "\;" as text.
         /// </summary>
-        private static List<string> SplitParts(string value, bool isVersion21)
+        private static List<string> SplitParts(string value, bool isVersion21, char separator = ';')
         {
             var parts = new List<string>();
             int start = 0;
@@ -270,9 +304,24 @@
         }
 
         /// <summary>
+        /// Formats an address. The file order is PO box, extended, street, city, region, postal code, country.
+        /// </summary>
+        private static string FormatAddress(List<string> parts)
+        {
+            string Part(int i) => i < parts.Count ? parts[i] : string.Empty;
+
+            string cityAndRegion = string.Join(", ", new[] { Part(3), Part(4) }.Where(p => p.Length > 0));
+            string cityLine = string.Join(" ", new[] { cityAndRegion, Part(5) }.Where(p => p.Length > 0));
+            string[] lines = [Part(0), Part(1), Part(2), cityLine, Part(6)];
+
+            return string.Join("\n", lines.Where(l => l.Length > 0));
+        }
+
+
+        /// <summary>
         /// Formats a birthday as "15 May 1990". Text that is not a full date is returned unchanged.
         /// </summary>
-        private static string FormatBirthday(string value)
+        private static string FormatDate(string value)
         {
             Match match = DatePattern.Match(value);
             if (!match.Success)
