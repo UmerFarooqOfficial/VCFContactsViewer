@@ -1,9 +1,9 @@
-namespace VCF_Contacts_Viewer.Helpers
+namespace VcfContactsViewer.Services
 {
     /// <summary>
     /// Filters contacts by name.
     /// </summary>
-    public static class ContactSearchHelper
+    public static class ContactSearch
     {
         // Ignores capital letters and accents, so "jurgen" finds "Jürgen".
         private const CompareOptions MatchOptions = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
@@ -12,7 +12,7 @@ namespace VCF_Contacts_Viewer.Helpers
         /// Returns the contacts whose name contains every word of the query, in any order.
         /// An empty query returns all contacts.
         /// </summary>
-        public static List<ContactViewModel> Filter(IEnumerable<ContactViewModel> contacts, string query)
+        public static List<Contact> Filter(IEnumerable<Contact> contacts, string query)
         {
             string[] words = query.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 

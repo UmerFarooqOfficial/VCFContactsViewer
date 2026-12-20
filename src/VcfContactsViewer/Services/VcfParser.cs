@@ -1,11 +1,11 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace VCF_Contacts_Viewer.Helpers
+namespace VcfContactsViewer.Services
 {
     /// <summary>
     /// Parses VCF (vCard) files, versions 2.1, 3.0 and 4.0, into contact models.
     /// </summary>
-    public static class VcfParserHelper
+    public static class VcfParser
     {
         // Matches 1990-05-15, 19900515, --0515 and --05-15, with an optional time after the date.
         private static readonly Regex DatePattern = new(
@@ -19,7 +19,7 @@ namespace VCF_Contacts_Viewer.Helpers
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="filePath"/> is null or empty.</exception>
         /// <exception cref="FileNotFoundException">Thrown when the file does not exist.</exception>
         /// <exception cref="IOException">Thrown when the file cannot be read.</exception>
-        public static List<ContactViewModel> Parse(string filePath)
+        public static List<Contact> Parse(string filePath)
         {
             if (string.IsNullOrWhiteSpace(filePath))
                 throw new ArgumentNullException(nameof(filePath), "File path cannot be null or empty.");
@@ -27,8 +27,8 @@ namespace VCF_Contacts_Viewer.Helpers
             if (!File.Exists(filePath))
                 throw new FileNotFoundException("VCF file not found.", filePath);
 
-            var contacts = new List<ContactViewModel>();
-            ContactViewModel contact = null;
+            var contacts = new List<Contact>();
+            Contact contact = null;
             string nameFromParts = string.Empty;
             bool isVersion21 = false;
 
@@ -39,7 +39,7 @@ namespace VCF_Contacts_Viewer.Helpers
 
                 if (field == "BEGIN" && value.Equals("VCARD", StringComparison.OrdinalIgnoreCase))
                 {
-                    contact = new ContactViewModel();
+                    contact = new Contact();
                     nameFromParts = string.Empty;
                     isVersion21 = false;
                     continue;

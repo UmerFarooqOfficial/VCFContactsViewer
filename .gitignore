@@ -491,4 +491,4 @@ $RECYCLE.BIN/
 
 # Contact files hold personal data. Only the sample file is allowed.
 *.vcf
-!/test contacts.vcf
+!/samples/*.vcf

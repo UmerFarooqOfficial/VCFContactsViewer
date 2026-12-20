@@ -1,6 +1,6 @@
-﻿namespace VCF_Contacts_Viewer.Models.ViewModels
+﻿namespace VcfContactsViewer.Models
 {
-    public class ContactViewModel
+    public class Contact
     {
         public string FullName { get; set; } = string.Empty;
         public List<string> Phones { get; } = [];

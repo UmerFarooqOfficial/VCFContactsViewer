@@ -1,4 +1,4 @@
-namespace VCF_Contacts_Viewer
+namespace VcfContactsViewer
 {
     internal static class Program
     {

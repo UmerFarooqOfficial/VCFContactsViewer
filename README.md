@@ -59,10 +59,10 @@ You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dot
 ```bash
 git clone https://github.com/UmerFarooqOfficial/VCFContactsViewer.git
 cd VCFContactsViewer
-dotnet run --project "VCF Contacts Viewer"
+dotnet run --project src/VcfContactsViewer
 ```
 
-You can also open `VCF Contacts Viewer.sln` in Visual Studio 2026 and press `F5`.
+You can also open `VcfContactsViewer.slnx` in Visual Studio 2026 and press `F5`.
 
 ## How to use
 
@@ -71,7 +71,7 @@ You can also open `VCF Contacts Viewer.sln` in Visual Studio 2026 and press `F5`
 3. Type in the search box, or press `Ctrl+F`, to find a contact by name.
 4. Click **Open Another File** to view a different file.
 
-No `.vcf` file? Try the included [`test contacts.vcf`](test%20contacts.vcf). It has 20 invented contacts that cover simple and unusual cases, such as long notes, birthdays without a year and names in different languages.
+No `.vcf` file? Try the included [`sample-contacts.vcf`](samples/sample-contacts.vcf). It has 20 invented contacts that cover simple and unusual cases, such as long notes, birthdays without a year and names in different languages.
 
 ## Limitations
 
@@ -81,16 +81,17 @@ No `.vcf` file? Try the included [`test contacts.vcf`](test%20contacts.vcf). It 
 ## Project structure
 
 ```text
-VCF Contacts Viewer/
-├── Helpers/
-│   └── VcfParserHelper.cs       Reads and decodes the .vcf file
-├── Models/
-│   └── ViewModels/
-│       └── ContactViewModel.cs  Holds the details of one contact
-├── Views/
-│   └── MainForm.cs              Main window
+src/VcfContactsViewer/
+├── Assets/app.ico            App icon
+├── Models/Contact.cs         Holds the details of one contact
+├── Services/
+│   ├── VcfParser.cs          Reads and decodes the .vcf file
+│   └── ContactSearch.cs      Filters contacts by name
+├── Views/MainForm.cs         Main window
 ├── GlobalUsings.cs
-└── Program.cs                   Starts the app
+└── Program.cs                Starts the app
+
+samples/sample-contacts.vcf   20 invented contacts for testing
 ```
 
 The parser is written from scratch in C#. The app uses no external NuGet packages.

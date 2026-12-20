@@ -1,16 +1,16 @@
-namespace VCF_Contacts_Viewer
+namespace VcfContactsViewer
 {
     public partial class MainForm : Form
     {
-        private List<ContactViewModel> _contacts = [];
-        private List<ContactViewModel> _visibleContacts = [];
+        private List<Contact> _contacts = [];
+        private List<Contact> _visibleContacts = [];
 
         private int _lastIndex = -1;
 
         /// <summary>
         /// One row of the contact list: "All contacts", a letter, or a contact.
         /// </summary>
-        private sealed record ListRow(string Text, ContactViewModel Contact, bool IsHeader)
+        private sealed record ListRow(string Text, Contact Contact, bool IsHeader)
         {
             public override string ToString() => Text;
         }
@@ -44,15 +44,15 @@ namespace VCF_Contacts_Viewer
         /// </summary>
         private void LoadFile(string filePath)
         {
-            List<ContactViewModel> contacts;
+            List<Contact> contacts;
             long fileSize;
 
             try
             {
-                contacts = [.. VcfParserHelper.Parse(filePath)
+                contacts = [.. VcfParser.Parse(filePath)
                     .OrderBy(c => c.GroupKey != "#")
                     .ThenBy(c => c.GroupKey, StringComparer.CurrentCultureIgnoreCase)
-                    .ThenBy(c => c.DisplayName == ContactViewModel.NoNameText)
+                    .ThenBy(c => c.DisplayName == Contact.NoNameText)
                     .ThenBy(c => c.DisplayName, StringComparer.CurrentCultureIgnoreCase)];
                 fileSize = new FileInfo(filePath).Length;
             }
@@ -85,7 +85,7 @@ namespace VCF_Contacts_Viewer
 
         private void ApplySearch()
         {
-            _visibleContacts = ContactSearchHelper.Filter(_contacts, txtSearch.Text);
+            _visibleContacts = ContactSearch.Filter(_contacts, txtSearch.Text);
 
             FillContactList();
 
@@ -166,14 +166,14 @@ namespace VCF_Contacts_Viewer
             txtOutput.Text = sb.ToString();
         }
 
-        private void ShowOneContact(ContactViewModel contact)
+        private void ShowOneContact(Contact contact)
         {
             StringBuilder sb = new();
             AppendContact(sb, contact);
             txtOutput.Text = sb.ToString();
         }
 
-        private static void AppendContact(StringBuilder sb, ContactViewModel c)
+        private static void AppendContact(StringBuilder sb, Contact c)
         {
             sb.AppendLine("Contact:");
             AppendField(sb, "Name", [c.FullName], showWhenEmpty: true);
