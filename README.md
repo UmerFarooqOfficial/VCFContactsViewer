@@ -55,7 +55,7 @@ You can also open `VCF Contacts Viewer.sln` in Visual Studio 2026 and press `F5`
 
 ## How to use
 
-1. Click **Open File** and choose a `.vcf` file. Your contacts appear right away.
+1. Click **Open File** and choose a `.vcf` file, or drop the file onto the window. Your contacts appear right away.
 2. Click a name on the left to see only that contact, or **All contacts** to see everyone.
 3. Click **Open Another File** to view a different file.
 
