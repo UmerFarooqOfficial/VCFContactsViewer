@@ -32,6 +32,7 @@ N:Raza;Ali;;;
 FN:Ali Raza
 ORG:Example Solutions;Engineering;Mobile Team
 TEL;TYPE=CELL:+1 202-555-0103
+TEL;TYPE=HOME:+1 (202) 555-0103
 TEL;TYPE=WORK,VOICE:+1 202-555-0104
 TEL;TYPE=HOME:+1 202-555-0105
 EMAIL;TYPE=WORK:ali.raza@example.com

@@ -40,7 +40,7 @@ namespace VCF_Contacts_Viewer
             {
                 contacts = [.. VcfParserHelper.Parse(filePath)
                     .OrderBy(c => c.FullName.Length == 0)
-                    .ThenBy(c => VcfParserHelper.GetFirstName(c.FullName))];
+                    .ThenBy(c => c.FullName, StringComparer.CurrentCultureIgnoreCase)];
                 fileSize = new FileInfo(filePath).Length;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

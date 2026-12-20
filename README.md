@@ -24,7 +24,7 @@ Use it to see what is inside a contacts backup without importing it into your ph
 - Reads vCard versions 2.1, 3.0 and 4.0
 - Handles contacts exported from Apple and older Android devices
 - Displays names and notes in any language, including Urdu and Chinese
-- Sorts contacts by first name
+- Sorts contacts by full name and hides repeated phone numbers
 - Shows the file name, file size and number of contacts
 
 ## Example output

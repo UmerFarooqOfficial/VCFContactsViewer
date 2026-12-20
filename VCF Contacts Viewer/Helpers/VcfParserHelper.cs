@@ -61,7 +61,7 @@
                         nameFromParts = BuildName(SplitParts(value, isVersion21));
                         break;
                     case "TEL":
-                        AddIfPresent(contact.Phones, RemovePrefix(Unescape(value, isVersion21), "tel:"));
+                        AddPhone(contact.Phones, RemovePrefix(Unescape(value, isVersion21), "tel:"));
                         break;
                     case "EMAIL":
                         AddIfPresent(contact.Emails, RemovePrefix(Unescape(value, isVersion21), "mailto:"));
@@ -294,22 +294,29 @@
         private static string RemovePrefix(string value, string prefix) =>
             value.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? value[prefix.Length..] : value;
 
+        /// <summary>
+        /// Adds a phone number unless the contact already has it, even with different spaces or dashes.
+        /// </summary>
+        private static void AddPhone(List<string> phones, string phone)
+        {
+            string key = GetPhoneKey(phone);
+
+            if (!phones.Any(p => GetPhoneKey(p) == key))
+                AddIfPresent(phones, phone);
+        }
+
+        /// <summary>
+        /// Removes spaces, dashes and brackets, and treats a leading "00" as "+".
+        /// </summary>
+        private static string GetPhoneKey(string phone)
+        {
+            string key = string.Concat(phone.Where(ch => char.IsLetterOrDigit(ch) || "+*#,;".Contains(ch)));
+            return key.StartsWith("00", StringComparison.Ordinal) ? "+" + key[2..] : key;
+        }
         private static void AddIfPresent(List<string> values, string value)
         {
             if (value.Length > 0)
                 values.Add(value);
-        }
-
-        /// <summary>
-        /// Returns the first word of a full name. It is used for sorting.
-        /// </summary>
-        public static string GetFirstName(string fullName)
-        {
-            if (string.IsNullOrWhiteSpace(fullName))
-                return string.Empty;
-
-            var parts = fullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            return parts.Length > 0 ? parts[0] : string.Empty;
         }
     }
 }
