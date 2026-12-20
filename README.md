@@ -41,7 +41,17 @@ Contact:
             Prefers email, not calls.
 ```
 
-## Getting started
+## Download
+
+1. Go to the [latest release](../../releases/latest).
+2. Under **Assets**, download the `.exe` file.
+3. Open it. You do not need to install anything.
+
+It works on 64-bit Windows 10 and 11.
+
+Windows may show a blue "Windows protected your PC" message, because the app is not digitally signed. Click **More info**, then **Run anyway**. If you prefer, you can build it from the source code below.
+
+## Build from source
 
 You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
