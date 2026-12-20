@@ -129,6 +129,8 @@
             pnlStart.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             pnlStart.Size = new Size(1120, 608);
             pnlStart.TabIndex = 1;
+            pnlStart.Paint += PnlStart_Paint;
+            pnlStart.Resize += PnlStart_Resize;            
             // 
             // picStart
             // 
@@ -164,7 +166,7 @@
             lblStartHint.Name = "lblStartHint";
             lblStartHint.Size = new Size(280, 25);
             lblStartHint.TabIndex = 2;
-            lblStartHint.Text = "Click Open File to choose one.";
+            lblStartHint.Text = "Click Open File, or drop a file here.";            
             // 
             // lblStartNote
             // 
@@ -273,6 +275,7 @@
             // 
             // MainForm
             // 
+            AllowDrop = true;            
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
@@ -289,6 +292,8 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "VCF Contacts Viewer";
             Load += MainForm_Load;
+            DragEnter += MainForm_DragEnter;
+            DragDrop += MainForm_DragDrop;            
             pnlHeader.ResumeLayout(false);
             pnlStart.ResumeLayout(false);
             pnlStart.PerformLayout();

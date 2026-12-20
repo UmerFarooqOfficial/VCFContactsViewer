@@ -171,5 +171,50 @@ namespace VCF_Contacts_Viewer
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine
                     | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
+
+        private void MainForm_DragEnter(object sender, DragEventArgs e)
+        {
+            e.Effect = GetDroppedVcfFile(e) == null ? DragDropEffects.None : DragDropEffects.Copy;
+        }
+
+        private void MainForm_DragDrop(object sender, DragEventArgs e)
+        {
+            string filePath = GetDroppedVcfFile(e);
+            if (filePath == null)
+                return;
+
+            Activate();
+
+            // Load after the drop ends, so an error message does not freeze File Explorer.
+            BeginInvoke(() => LoadFile(filePath));
+        }
+
+        /// <summary>
+        /// Returns the dropped file path, or null when it is not a single .vcf file.
+        /// </summary>
+        private static string GetDroppedVcfFile(DragEventArgs e)
+        {
+            if (e.Data?.GetData(DataFormats.FileDrop) is not string[] files || files.Length != 1)
+                return null;
+
+            return Path.GetExtension(files[0]).Equals(".vcf", StringComparison.OrdinalIgnoreCase)
+                ? files[0]
+                : null;
+        }
+
+        /// <summary>
+        /// Draws the dashed border on the start screen.
+        /// </summary>
+        private void PnlStart_Paint(object sender, PaintEventArgs e)
+        {
+            using Pen pen = new(Color.FromArgb(185, 185, 185), 2);
+            pen.DashStyle = System.Drawing.Drawing2D.DashStyle.Dash;
+            e.Graphics.DrawRectangle(pen, Rectangle.Inflate(pnlStart.ClientRectangle, -24, -24));
+        }
+
+        private void PnlStart_Resize(object sender, EventArgs e)
+        {
+            pnlStart.Invalidate();
+        }
     }
 }
