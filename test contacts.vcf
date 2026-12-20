@@ -149,8 +149,8 @@ END:VCARD
 BEGIN:VCARD
 VERSION:3.0
 N:;;;;
-FN:Example Coffee Shop
-ORG:Example Coffee Shop
+FN:24 Hour Example Coffee
+ORG:24 Hour Example Coffee
 X-ABShowAs:COMPANY
 TEL;TYPE=WORK:+1 202-555-0116
 URL:www.example.com

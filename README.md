@@ -20,7 +20,7 @@ Use it to see what is inside a contacts backup without importing it into your ph
 
 - Shows names, nicknames, phone numbers, emails, companies, job titles, addresses, birthdays, anniversaries, websites, social profiles, groups and notes
 - Shows every phone number, email and website saved for a contact
-- Lists contacts by name, so you can view one contact or all of them
+- Lists contacts in letter groups, so you can view one contact or all of them
 - Reads vCard versions 2.1, 3.0 and 4.0
 - Handles contacts exported from Apple and older Android devices
 - Displays names and notes in any language, including Urdu and Chinese

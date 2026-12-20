@@ -20,11 +20,29 @@
         public List<string> Websites { get; } = [];
         public List<string> Notes { get; } = [];
 
+        public const string NoNameText = "(No name)";
+
         /// <summary>
         /// The text shown in the contact list. It is never empty.
         /// </summary>
         public string DisplayName => FullName.Length > 0
             ? FullName
-            : Phones.Concat(Emails).FirstOrDefault() ?? "(No name)";
+            : Phones.Concat(Emails).FirstOrDefault() ?? NoNameText;
+
+        /// <summary>
+        /// The letter group in the contact list. Names that do not start with a letter, and contacts with no name, use "#".
+        /// </summary>
+        public string GroupKey
+        {
+            get
+            {
+                if (FullName.Length == 0)
+                    return "#";
+
+                // Splits "É" into "E" plus its accent, so accented names join their base letter.
+                char first = FullName.Normalize(NormalizationForm.FormD)[0];
+                return char.IsLetter(first) ? char.ToUpperInvariant(first).ToString() : "#";
+            }
+        }
     }
 }

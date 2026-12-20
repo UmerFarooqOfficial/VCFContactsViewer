@@ -4,6 +4,16 @@ namespace VCF_Contacts_Viewer
     {
         private List<ContactViewModel> _contacts = [];
 
+        private int _lastIndex = -1;
+
+        /// <summary>
+        /// One row of the contact list: "All contacts", a letter, or a contact.
+        /// </summary>
+        private sealed record ListRow(string Text, ContactViewModel Contact, bool IsHeader)
+        {
+            public override string ToString() => Text;
+        }
+
         public MainForm()
         {
             InitializeComponent();
@@ -39,8 +49,10 @@ namespace VCF_Contacts_Viewer
             try
             {
                 contacts = [.. VcfParserHelper.Parse(filePath)
-                    .OrderBy(c => c.FullName.Length == 0)
-                    .ThenBy(c => c.FullName, StringComparer.CurrentCultureIgnoreCase)];
+                    .OrderBy(c => c.GroupKey != "#")
+                    .ThenBy(c => c.GroupKey, StringComparer.CurrentCultureIgnoreCase)
+                    .ThenBy(c => c.DisplayName == ContactViewModel.NoNameText)
+                    .ThenBy(c => c.DisplayName, StringComparer.CurrentCultureIgnoreCase)];
                 fileSize = new FileInfo(filePath).Length;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -74,11 +86,23 @@ namespace VCF_Contacts_Viewer
 
             if (_contacts.Count > 0)
             {
-                lstContacts.Items.Add("All contacts");
-                lstContacts.Items.AddRange(_contacts.Select(c => c.DisplayName).ToArray<object>());
+                lstContacts.Items.Add(new ListRow("All contacts", null, false));
+
+                string group = null;
+                foreach (var c in _contacts)
+                {
+                    if (c.GroupKey != group)
+                    {
+                        group = c.GroupKey;
+                        lstContacts.Items.Add(new ListRow(group, null, true));
+                    }
+
+                    lstContacts.Items.Add(new ListRow(c.DisplayName, c, false));
+                }
             }
 
             lstContacts.EndUpdate();
+            _lastIndex = -1;
 
             // Selecting the first item also shows all contacts.
             if (_contacts.Count > 0)
@@ -90,11 +114,25 @@ namespace VCF_Contacts_Viewer
         private void LstContacts_SelectedIndexChanged(object sender, EventArgs e)
         {
             int index = lstContacts.SelectedIndex;
+            if (index < 0)
+                return;
 
-            if (index == 0)
+            var row = (ListRow)lstContacts.Items[index];
+
+            if (row.IsHeader)
+            {
+                // Letters cannot be selected. Moving up goes to the contact above, anything else to the one below.
+                int step = index == _lastIndex - 1 ? -1 : 1;
+                lstContacts.SelectedIndex = index + step;
+                return;
+            }
+
+            _lastIndex = index;
+
+            if (row.Contact == null)
                 ShowAllContacts();
-            else if (index > 0)
-                ShowOneContact(_contacts[index - 1]);
+            else
+                ShowOneContact(row.Contact);
         }
 
         private void ShowAllContacts()
@@ -169,18 +207,22 @@ namespace VCF_Contacts_Viewer
             if (e.Index < 0)
                 return;
 
-            bool isSelected = (e.State & DrawItemState.Selected) != 0;
-            Color backColor = isSelected ? Color.FromArgb(15, 98, 181) : lstContacts.BackColor;
-            Color textColor = isSelected ? Color.White : lstContacts.ForeColor;
+            var row = (ListRow)lstContacts.Items[e.Index];
+            bool isSelected = !row.IsHeader && (e.State & DrawItemState.Selected) != 0;
+
+            Color accent = Color.FromArgb(15, 98, 181);
+            Color backColor = isSelected ? accent : row.IsHeader ? Color.FromArgb(232, 232, 232) : lstContacts.BackColor;
+            Color textColor = isSelected ? Color.White : row.IsHeader ? accent : lstContacts.ForeColor;
+            bool isBold = row.IsHeader || row.Contact == null;
 
             using SolidBrush brush = new(backColor);
-            using Font font = new(lstContacts.Font, e.Index == 0 ? FontStyle.Bold : FontStyle.Regular);
+            using Font font = new(lstContacts.Font, isBold ? FontStyle.Bold : FontStyle.Regular);
 
             e.Graphics.FillRectangle(brush, e.Bounds);
 
             TextRenderer.DrawText(
                 e.Graphics,
-                lstContacts.Items[e.Index].ToString(),
+                row.Text,
                 font,
                 Rectangle.Inflate(e.Bounds, -12, 0),
                 textColor,
