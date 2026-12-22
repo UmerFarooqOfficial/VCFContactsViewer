@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Install the .NET SDK from global.json
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Check that the tag matches the project version
+        id: version
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          [xml]$project = Get-Content src/VcfContactsViewer/VcfContactsViewer.csproj
+          $projectVersion = $project.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+
+          if ($projectVersion -ne $version) {
+              Write-Error "Tag v$version does not match <Version>$projectVersion</Version> in the project file."
+              exit 1
+          }
+
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Run tests
+        run: dotnet test --configuration Release
+
+      - name: Build the single-file app
+        shell: pwsh
+        run: |
+          dotnet publish src/VcfContactsViewer -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
+          Copy-Item publish/VcfContactsViewer.exe "publish/VcfContactsViewer-${{ steps.version.outputs.version }}-win-x64.exe"
+
+      - name: Write release notes from CHANGELOG.md
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $lines = Get-Content CHANGELOG.md
+          $start = ($lines | Select-String -Pattern "^## \[$([regex]::Escape($version))\]" | Select-Object -First 1).LineNumber
+
+          if (-not $start) {
+              Write-Error "CHANGELOG.md has no section for $version."
+              exit 1
+          }
+
+          $section = $lines | Select-Object -Skip $start
+          $end = ($section | Select-String -Pattern '^## \[' | Select-Object -First 1).LineNumber
+          if ($end) { $section = $section | Select-Object -First ($end - 1) }
+
+          $notes = @(
+              ($section -join "`n").Trim()
+              ""
+              "## Download"
+              ""
+              "Download the ``.exe`` below and open it. You do not need to install anything. It works on 64-bit Windows 10 and 11."
+              ""
+              "The app is not digitally signed, so Windows may show a warning. Click **More info**, then **Run anyway**."
+          )
+          $notes -join "`n" | Set-Content release-notes.md
+
+      - name: Create the GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" `
+            "publish/VcfContactsViewer-${{ steps.version.outputs.version }}-win-x64.exe" `
+            --title "VCF Contacts Viewer ${{ steps.version.outputs.version }}" `
+            --notes-file release-notes.md
