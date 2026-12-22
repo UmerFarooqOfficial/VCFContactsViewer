@@ -118,6 +118,10 @@ namespace VcfContactsViewer.Services
                         if (contact.FullName.Length == 0)
                             contact.FullName = nameFromParts.Length > 0 ? nameFromParts : contact.Company;
 
+                        contact.IsBusiness = nameFromParts.Length == 0
+                            && contact.Company.Length > 0
+                            && contact.FullName == contact.Company;
+                            
                         contacts.Add(contact);
                         contact = null;
                         break;

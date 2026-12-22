@@ -180,7 +180,8 @@ namespace VcfContactsViewer
             AppendField(sb, "Nickname", [c.Nickname]);
             AppendField(sb, "Phone", c.Phones, showWhenEmpty: true);
             AppendField(sb, "Email", c.Emails, showWhenEmpty: true);
-            AppendField(sb, "Company", [c.Company], showWhenEmpty: true);
+            if (!c.IsBusiness)
+                AppendField(sb, "Company", [c.Company], showWhenEmpty: true);
             AppendField(sb, "Department", [c.Department]);
             AppendField(sb, "Job title", [c.JobTitle]);
             AppendField(sb, "Role", [c.Role]);

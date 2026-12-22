@@ -6,6 +6,10 @@
         public List<string> Phones { get; } = [];
         public List<string> Emails { get; } = [];
         public string Company { get; set; } = string.Empty;
+        /// <summary>
+        /// True for a business with no person's name. Its name is the company name.
+        /// </summary>
+        public bool IsBusiness { get; set; }
         public string Nickname { get; set; } = string.Empty;
         public string Department { get; set; } = string.Empty;
         public string JobTitle { get; set; } = string.Empty;
