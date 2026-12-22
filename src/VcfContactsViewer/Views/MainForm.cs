@@ -10,7 +10,7 @@ namespace VcfContactsViewer
         /// <summary>
         /// One row of the contact list: "All contacts", a letter, or a contact.
         /// </summary>
-        private sealed record ListRow(string Text, Contact Contact, bool IsHeader)
+        private sealed record ListRow(string Text, Contact? Contact, bool IsHeader)
         {
             public override string ToString() => Text;
         }
@@ -20,16 +20,20 @@ namespace VcfContactsViewer
             InitializeComponent();
         }
 
-        private void MainForm_Load(object sender, EventArgs e)
+        private void MainForm_Load(object? sender, EventArgs e)
         {
-            picStart.Image = new Icon(Icon, 64, 64).ToBitmap();
+            if (Icon is not null)
+            {
+                using Icon largeIcon = new(Icon, 64, 64);
+                picStart.Image = largeIcon.ToBitmap();
+            }
             lstContacts.ItemHeight = lstContacts.Font.Height + 10;
 
             toolStripStatusLblVersion.Text = $"Version {Application.ProductVersion}";
             toolStripStatusLblCopyright.Text = $"© 2025 - {DateTime.Now.Year} {Application.CompanyName}";
         }
 
-        private void BtnOpen_Click(object sender, EventArgs e)
+        private void BtnOpen_Click(object? sender, EventArgs e)
         {
             using OpenFileDialog ofd = new();
             ofd.Filter = "VCF Files (*.vcf)|*.vcf";
@@ -104,7 +108,7 @@ namespace VcfContactsViewer
                 bool isFiltered = _visibleContacts.Count < _contacts.Count;
                 lstContacts.Items.Add(new ListRow(isFiltered ? "All matches" : "All contacts", null, false));
 
-                string group = null;
+                string? group = null;
                 foreach (var c in _visibleContacts)
                 {
                     if (c.GroupKey != group)
@@ -129,7 +133,7 @@ namespace VcfContactsViewer
                 txtOutput.Text = $"No contacts match \"{txtSearch.Text.Trim()}\".";
         }
 
-        private void LstContacts_SelectedIndexChanged(object sender, EventArgs e)
+        private void LstContacts_SelectedIndexChanged(object? sender, EventArgs e)
         {
             int index = lstContacts.SelectedIndex;
             if (index < 0)
@@ -221,7 +225,7 @@ namespace VcfContactsViewer
         /// <summary>
         /// Draws one row of the list. Long names end with dots so they stay on one line.
         /// </summary>
-        private void LstContacts_DrawItem(object sender, DrawItemEventArgs e)
+        private void LstContacts_DrawItem(object? sender, DrawItemEventArgs e)
         {
             if (e.Index < 0)
                 return;
@@ -249,15 +253,14 @@ namespace VcfContactsViewer
                     | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
-        private void MainForm_DragEnter(object sender, DragEventArgs e)
+        private void MainForm_DragEnter(object? sender, DragEventArgs e)
         {
             e.Effect = GetDroppedVcfFile(e) == null ? DragDropEffects.None : DragDropEffects.Copy;
         }
 
-        private void MainForm_DragDrop(object sender, DragEventArgs e)
+        private void MainForm_DragDrop(object? sender, DragEventArgs e)
         {
-            string filePath = GetDroppedVcfFile(e);
-            if (filePath == null)
+            if (GetDroppedVcfFile(e) is not string filePath)
                 return;
 
             Activate();
@@ -269,7 +272,7 @@ namespace VcfContactsViewer
         /// <summary>
         /// Returns the dropped file path, or null when it is not a single .vcf file.
         /// </summary>
-        private static string GetDroppedVcfFile(DragEventArgs e)
+        private static string? GetDroppedVcfFile(DragEventArgs e)
         {
             if (e.Data?.GetData(DataFormats.FileDrop) is not string[] files || files.Length != 1)
                 return null;
@@ -282,24 +285,24 @@ namespace VcfContactsViewer
         /// <summary>
         /// Draws the dashed border on the start screen.
         /// </summary>
-        private void PnlStart_Paint(object sender, PaintEventArgs e)
+        private void PnlStart_Paint(object? sender, PaintEventArgs e)
         {
             using Pen pen = new(Color.FromArgb(185, 185, 185), 2);
             pen.DashStyle = System.Drawing.Drawing2D.DashStyle.Dash;
             e.Graphics.DrawRectangle(pen, Rectangle.Inflate(pnlStart.ClientRectangle, -24, -24));
         }
 
-        private void PnlStart_Resize(object sender, EventArgs e)
+        private void PnlStart_Resize(object? sender, EventArgs e)
         {
             pnlStart.Invalidate();
         }
 
-        private void TxtSearch_TextChanged(object sender, EventArgs e)
+        private void TxtSearch_TextChanged(object? sender, EventArgs e)
         {
             ApplySearch();
         }
 
-        private void TxtSearch_KeyDown(object sender, KeyEventArgs e)
+        private void TxtSearch_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape && txtSearch.TextLength > 0)
             {

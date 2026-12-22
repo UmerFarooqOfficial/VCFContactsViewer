@@ -28,7 +28,7 @@ namespace VcfContactsViewer.Services
                 throw new FileNotFoundException("VCF file not found.", filePath);
 
             var contacts = new List<Contact>();
-            Contact contact = null;
+            Contact? contact = null;
             string nameFromParts = string.Empty;
             bool isVersion21 = false;
 
