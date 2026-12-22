@@ -1,4 +1,4 @@
-﻿namespace VcfContactsViewer.Models
+namespace VcfContactsViewer.Models
 {
     public class Contact
     {

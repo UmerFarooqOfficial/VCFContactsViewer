@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 
 namespace VcfContactsViewer.Services
 {
@@ -121,7 +121,7 @@ namespace VcfContactsViewer.Services
                         contact.IsBusiness = nameFromParts.Length == 0
                             && contact.Company.Length > 0
                             && contact.FullName == contact.Company;
-                            
+
                         contacts.Add(contact);
                         contact = null;
                         break;

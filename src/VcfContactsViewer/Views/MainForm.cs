@@ -294,7 +294,7 @@ namespace VcfContactsViewer
             pnlStart.Invalidate();
         }
 
-                private void TxtSearch_TextChanged(object sender, EventArgs e)
+        private void TxtSearch_TextChanged(object sender, EventArgs e)
         {
             ApplySearch();
         }
