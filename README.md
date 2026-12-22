@@ -61,6 +61,11 @@ git clone https://github.com/UmerFarooqOfficial/VCFContactsViewer.git
 cd VCFContactsViewer
 dotnet run --project src/VcfContactsViewer
 ```
+To run the tests:
+
+```bash
+dotnet test
+```
 
 You can also open `VcfContactsViewer.slnx` in Visual Studio 2026 and press `F5`.
 
@@ -90,6 +95,11 @@ src/VcfContactsViewer/
 ├── Views/MainForm.cs         Main window
 ├── GlobalUsings.cs
 └── Program.cs                Starts the app
+
+tests/VcfContactsViewer.Tests/
+├── VcfParserTests.cs         File formats, fields and edge cases
+├── ContactSearchTests.cs     Search rules
+└── ContactTests.cs           List names and letter groups
 
 samples/sample-contacts.vcf   20 invented contacts for testing
 ```

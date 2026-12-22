@@ -27,12 +27,23 @@ namespace VcfContactsViewer.Services
             if (!File.Exists(filePath))
                 throw new FileNotFoundException("VCF file not found.", filePath);
 
+            return ParseLines(File.ReadLines(filePath, Encoding.UTF8));
+        }
+
+        /// <summary>
+        /// Reads contacts from vCard text instead of a file.
+        /// </summary>
+        public static List<Contact> ParseText(string content) =>
+            ParseLines(content.Split(["\r\n", "\n", "\r"], StringSplitOptions.None));
+
+        private static List<Contact> ParseLines(IEnumerable<string> rawLines)
+        {
             var contacts = new List<Contact>();
             Contact? contact = null;
             string nameFromParts = string.Empty;
             bool isVersion21 = false;
 
-            foreach (string line in ReadUnfoldedLines(filePath))
+            foreach (string line in ReadUnfoldedLines(rawLines))
             {
                 if (!TrySplitLine(line, out string field, out string parameters, out string value))
                     continue;
@@ -134,12 +145,12 @@ namespace VcfContactsViewer.Services
         /// <summary>
         /// Joins long values that the file splits over several lines.
         /// </summary>
-        private static IEnumerable<string> ReadUnfoldedLines(string filePath)
+        private static IEnumerable<string> ReadUnfoldedLines(IEnumerable<string> rawLines)
         {
             var current = new StringBuilder();
             bool isQuotedPrintable = false;
 
-            foreach (string rawLine in File.ReadLines(filePath, Encoding.UTF8))
+            foreach (string rawLine in rawLines)
             {
                 // Version 2.1 ends a line with "=" when the value continues on the next line.
                 if (isQuotedPrintable && current.Length > 0 && current[^1] == '=')
@@ -286,7 +297,7 @@ namespace VcfContactsViewer.Services
                 {
                     i++;
                 }
-                else if (value[i] == ';')
+                else if (value[i] == separator)
                 {
                     parts.Add(Unescape(value[start..i], isVersion21));
                     start = i + 1;

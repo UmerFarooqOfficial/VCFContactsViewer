@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/VcfContactsViewer/VcfContactsViewer.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VcfContactsViewer.Tests/VcfContactsViewer.Tests.csproj" />
+  </Folder>
 </Solution>
