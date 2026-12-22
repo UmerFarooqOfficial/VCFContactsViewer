@@ -3,7 +3,7 @@
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/download/dotnet/10.0)
 ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D4)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![CI](https://github.com/UmerFarooqOfficial/VCFContactsViewer/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/VCFContactsViewer/actions/workflows/ci.yml)
+[![CI](https://github.com/UmerFarooqOfficial/VCFContactsViewer/actions/workflows/ci.yml/badge.svg)](https://github.com/UmerFarooqOfficial/VCFContactsViewer/actions/workflows/ci.yml)
 
 A lightweight, read-only viewer for `.vcf` (vCard) contact files on Windows.
 
